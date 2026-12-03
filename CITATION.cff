@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "Please cite the version 1.1 paper when referring to the Witnessability Model."
+title: "Witnessability Model publication repository"
+authors:
+  - family-names: "Sergeev"
+    given-names: "Mikhail A."
+    orcid: "https://orcid.org/0009-0001-6443-855X"
+  - family-names: "Ikher"
+    given-names: "Vladimir"
+    orcid: "https://orcid.org/0009-0000-0084-704X"
+repository-code: "https://github.com/Witnessability/witnessability-model"
+preferred-citation:
+  type: generic
+  status: preprint
+  authors:
+    - family-names: "Sergeev"
+      given-names: "Mikhail A."
+      orcid: "https://orcid.org/0009-0001-6443-855X"
+    - family-names: "Ikher"
+      given-names: "Vladimir"
+      orcid: "https://orcid.org/0009-0000-0084-704X"
+  title: "Toward a Witnessability Model for AI and Software Execution Systems: A Boundary-Based Framework for Classifying Execution Evidence"
+  version: "1.1"
+  year: 2026
+  date-published: "2026-08-16"
+  publisher:
+    name: "Zenodo"
+  doi: "10.5281/zenodo.21970802"

@@ -81,6 +81,7 @@
         "releases/",
         "publication/",
         "README.md",
+        "CITATION.cff",
         "LICENSES/NOTICE.md"
       ],
       "agrees_with_deposit": true

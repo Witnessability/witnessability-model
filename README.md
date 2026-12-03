@@ -1,145 +1,55 @@
 # Witnessability Model
 
-Canonical, reproducible publication repository for the **Witnessability Model (WM)** and its
-accompanying paper.
+What can a record establish about an action taken by an AI agent or a software system? A customer approves an order, an agent sends the request, and a shop accepts it. Each step supports a different claim. A signed approval can help establish what was authorized. To establish which order the shop accepted, a reviewer needs evidence tied to that order at the shop.
 
-## Witnessability Model 1.1 — current released version
+The Witnessability Model helps reviewers identify the claim, the party that could witness it, and the evidence that connects the two. Its scope is technical evidence about software execution. A legal reviewer can use these distinctions when assessing the facts of a dispute.
 
-| | |
+**Read the paper** · [Witnessability Model 1.1 (PDF, 25 pages)](https://github.com/Witnessability/witnessability-model/releases/download/wm-v1.1.0/WM-1.1.pdf) · [Version DOI](https://doi.org/10.5281/zenodo.21970802) · [SSRN](https://ssrn.com/abstract=6994720)
+
+## Where to start
+
+| If you want to understand… | Read in the paper |
 | --- | --- |
-| **Read the paper** | **[`releases/1.1/WM-1.1.pdf`](releases/1.1/WM-1.1.pdf)** — 25 pages |
-| **Cite this version** | **[10.5281/zenodo.21970802](https://doi.org/10.5281/zenodo.21970802)** |
-| Cite the work as a whole | [10.5281/zenodo.21824435](https://doi.org/10.5281/zenodo.21824435) — concept DOI, always resolves to the latest version |
-| Errata | [`releases/1.1/WM-1.1-ERRATA-SCHEME-B-FINAL.md`](releases/1.1/WM-1.1-ERRATA-SCHEME-B-FINAL.md) |
-| Release | tag [`wm-v1.1.0`](https://github.com/Witnessability/witnessability-model/releases/tag/wm-v1.1.0), released 2026-08-16 |
-| Source | [`paper/src/main.tex`](paper/src/main.tex) |
-| Build it yourself | `make reproduce-release` — rebuilds the released PDF and checks it is the published bytes |
-| Release record | [`releases/1.1/README.md`](releases/1.1/README.md) |
+| How approvals, tool calls and completed actions leave different records | §2, *Motivating Examples*, pp. 4–5 |
+| What an agent’s log can establish when it reports a successful tool call | §9, *Canonical Classification Examples*, pp. 15–16 |
+| How to assess a disputed claim, including when the reviewer lacks access to evidence | §11, *Acceptance and Appraisal Semantics*, p. 17 |
 
-The previous version remains published: [`releases/1.0/RELEASE-RECORD.md`](releases/1.0/RELEASE-RECORD.md),
-DOI [10.5281/zenodo.21824436](https://doi.org/10.5281/zenodo.21824436).
+Version 1.1 uses four content levels to describe what a record captures about an action. They range from observation (WL0) through intent (WL1) and invocation (WL2) to execution (WL3). Under the **Boundary Ceiling** (Axiom BC), the strongest claim a witness can support depends on the boundary it controlled for that action. A witness may rely on a boundary controlled by another party when evidence identifies that boundary and links it to the particular action.
 
-## Repository role
+Independent verifiability can qualify a claim at any captured level. Provenance linkage can qualify an execution claim at WL3. Both qualifiers preserve the level of the underlying claim. For example, a third party can verify a signed record of a tool call while the tool’s execution remains an open question. See §§5.7 and 6.1 and the [errata to 1.0, corrected in 1.1](https://github.com/Witnessability/witnessability-model/blob/main/releases/1.1/WM-1.1-ERRATA-SCHEME-B-FINAL.md).
 
-This repository owns three things and nothing else:
+## Cite version 1.1
 
-1. **Model source** — the Witnessability Model versions and their paper source.
-2. **Reproducible paper build** — a repository-owned, pinned toolchain that turns source into a PDF.
-3. **Release provenance** — the records that bind a model version to an exact artifact and to its
-   external publication receipts.
+Mikhail A. Sergeev and Vladimir Ikher (2026). *Toward a Witnessability Model for AI and Software Execution Systems: A Boundary-Based Framework for Classifying Execution Evidence*. Version 1.1. Zenodo. [10.5281/zenodo.21970802](https://doi.org/10.5281/zenodo.21970802)
 
-It is explicitly **not**:
+ORCID profiles · [Mikhail A. Sergeev, ORCID 0009-0001-6443-855X](https://orcid.org/0009-0001-6443-855X) · [Vladimir Ikher, ORCID 0009-0000-0084-704X](https://orcid.org/0009-0000-0084-704X)
 
-- the Witnessability Conceptual Core repository (`witnessability-core`);
-- the Witnessed Execution Protocol repository (`WEXP-dev`);
-- a product repository;
-- the sole normative authority for Witnessability;
-- an SSRN mirror.
+Use the version DOI above when citing the paper you read. The [concept DOI](https://doi.org/10.5281/zenodo.21824435) identifies the work across versions.
 
-| Repository               | Scope                                              |
-| ------------------------ | -------------------------------------------------- |
-| `witnessability-core`    | Witnessability Conceptual Core                      |
-| `witnessability-model`   | Witnessability Model + paper + release records      |
-| `witnessability-research`| Research / preregistration / experiments (if created) |
-| `WEXP-dev`               | Downstream protocol engineering                     |
+## Release and feedback
 
-## The identity rule
+The title page reads “Draft, July 2026”. This is the PDF released on 16 August 2026 under the tag `wm-v1.1.0`. The release record identifies the published file by its SHA-256. [GitHub release](https://github.com/Witnessability/witnessability-model/releases/tag/wm-v1.1.0) · [Release record and checksums](https://github.com/Witnessability/witnessability-model/blob/main/releases/1.1/README.md) · [Changes from 1.0](https://github.com/Witnessability/witnessability-model/blob/main/paper/CHANGELOG-WM-1.0-to-1.1.md) · [Version 1.0 record](https://github.com/Witnessability/witnessability-model/blob/main/releases/1.0/RELEASE-RECORD.md)
 
-The single rule this repository exists to enforce:
+Questions, counterexamples and corrections are welcome in [GitHub Issues](https://github.com/Witnessability/witnessability-model/issues). For a counterexample, name the section, the specific action and claim, and the record a reviewer could examine.
 
-```
-SOURCE  ≠  BUILD OUTPUT  ≠  RELEASE ARTIFACT  ≠  EXTERNAL PUBLICATION RECORD
+## Verify or reproduce the release
+
+From the repository root, run `make verify` to compare the tracked 1.0 and 1.1 PDFs and the 1.1 errata with their recorded checksums. This check works offline with Bash, Make and either `shasum` or `sha256sum`.
+
+To rebuild version 1.1, use a checkout with Make, Bash, Python 3, `shasum`, `cmp` and a running Docker engine. The first build needs network access to obtain the toolchain if it is absent locally.
+
+```sh
+make reproduce-release
 ```
 
-Every one of those four is a distinct object with its own identity (its own SHA-256), its own
-location, and its own lifecycle. They are never conflated, never overwritten with one another, and
-never silently promoted from one role to the next.
+This command rebuilds the paper using the recorded release timestamp, checks its SHA-256 and compares the rebuilt PDF byte for byte with the published copy in the repository. For work on the current source, `make paper` writes to `build/`. A plain `make all` runs the `verify`, `semantic`, `refs`, `paper` and `qa` targets. [Makefile](https://github.com/Witnessability/witnessability-model/blob/main/Makefile) · [Reproduction details](https://github.com/Witnessability/witnessability-model/blob/main/tooling/REPRODUCIBILITY.md)
 
-| Identity                     | Lives in                | Mutable?                  |
-| ---------------------------- | ----------------------- | ------------------------- |
-| Source                       | `paper/`                | yes, via reviewed changes |
-| Build output                 | `build/` (git-ignored)  | regenerated               |
-| Release artifact             | `releases/<version>/`   | **never**, once released  |
-| External publication record  | `publication/`          | append-only               |
+## Repository and related work
 
-## Layout
+This repository maintains the [paper source](https://github.com/Witnessability/witnessability-model/tree/main/paper), the reproducible build and the [release history](https://github.com/Witnessability/witnessability-model/tree/main/releases). Source files, local build output, released files and external publication records have separate identities. Published files stay fixed. The [public release state](https://github.com/Witnessability/witnessability-model/blob/main/publication/RELEASE-STATE-PUBLIC.json) records the publication status and artifact identity.
 
-```
-paper/                          the paper's working source
-  src/main.tex                  paper source
-  bibliography/references.bib   bibliography source of truth
-  metadata.yaml                 title, authors, ORCIDs, keywords, version identity
-  CHANGELOG.md                  paper-revision changelog
-releases/                       published artifacts and their records, by version
-  1.0/                          the published 1.0 PDF and its retrospective record
-  1.1/                          the released PDF, its errata and their digests
-publication/                    release policy, versioning, Zenodo and SSRN procedures, public release state
-tooling/                        the build system: pinned toolchain, build and QA scripts
-LICENSES/                       licence texts and the path-to-licence map
-.github/workflows/              CI and read-only publication verification
-build/                          build output only — git-ignored, never a source
-```
+- [Witnessability Conceptual Core](https://github.com/Witnessability/witnessability-core) defines the broader framework. Section 14 of the paper explains how the model applies it to software execution.
+- [Witnessability Research](https://github.com/Witnessability/witnessability-research) gives a worked example of two histories with identical starting and ending values but different writes between them.
+- The [WEXP organization](https://github.com/WEXP-dev) maintains separate specifications for [Appraisal Core](https://github.com/WEXP-dev/wexp-appraisal-core-spec) and [Coverage](https://github.com/WEXP-dev/wexp-coverage-spec).
 
-## Build
-
-The build never uses an ambient TeX installation. It runs inside a container image pinned by
-digest in [`tooling/toolchain.lock.json`](tooling/toolchain.lock.json).
-
-```bash
-make paper              # build the current source into build/
-make reproduce-release  # rebuild the released artifact and prove it is the published bytes
-make qa                 # run all QA gates against the built PDF
-make verify             # verify published artifacts still match their recorded digests
-make all                # paper + qa + verify
-```
-
-Every build emits `build/BUILD-MANIFEST.json` binding source digests, toolchain identity,
-environment, and output digest.
-
-`make paper` builds *the current source*, and its timestamp comes from the last commit that touched
-`paper/`. Reproducing a *past release* is a different operation: the release's timestamp is recorded
-with the release, and `make reproduce-release` uses it, then compares the result against the
-published bytes.
-
-## Versioning
-
-Three identities are tracked separately and must never be collapsed:
-
-- **Model version** — e.g. Witnessability Model 1.1
-- **Paper revision** — the revision of *Toward a Witnessability Model…* corresponding to it
-- **Release artifact** — the exact bytes released, identified by SHA-256
-
-See [`publication/VERSIONING.md`](publication/VERSIONING.md) for the tag naming convention.
-
-## Current state
-
-| Item | State |
-| ---- | ----- |
-| WM 1.0 | Published 2026-06-25 · DOI 10.5281/zenodo.21824436 · not modifiable |
-| WM 1.1 | **Published 2026-08-16** · DOI 10.5281/zenodo.21970802 |
-| Release tag | `wm-v1.1.0` |
-| GitHub release | Witnessability Model 1.1 |
-| Zenodo deposit | made — new version under the same concept DOI |
-| SSRN record | [6994720](https://ssrn.com/abstract=6994720) — revised to 1.1 on 2026-08-17; see `publication/SSRN-REVISION.md` |
-| Licensing | CC BY 4.0 (paper) · Apache-2.0 (software) — map in `LICENSES/NOTICE.md` |
-
-Release state is machine-readable in
-[`publication/RELEASE-STATE-PUBLIC.json`](publication/RELEASE-STATE-PUBLIC.json): four generic
-states, all `PASS` for 1.1, plus the release identities.
-
-## Licensing
-
-Two kinds of work live here and they are licensed separately:
-
-| | Licence | Covers |
-| --- | --- | --- |
-| **Paper and publication record** | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) | `paper/`, `releases/`, `publication/`, this README |
-| **Software** | [Apache-2.0](LICENSES/Apache-2.0.txt) | `tooling/`, `.github/workflows/`, `Makefile` |
-
-No single licence covers the repository, so there is no top-level `LICENSE` file and GitHub's licence
-badge may show nothing — the structure is not bent to satisfy automatic detection.
-[`LICENSES/NOTICE.md`](LICENSES/NOTICE.md) is authoritative: it maps every tracked path to exactly one
-licence, states the attribution required by CC BY 4.0, and records the licence texts as the only
-third-party material present.
-
-The paper's CC BY 4.0 is not a new decision — it is what both Zenodo deposits already declare.
+The paper and publication materials are licensed under CC BY 4.0. The software and build tooling are licensed under Apache-2.0. [Licensing and attribution by path](https://github.com/Witnessability/witnessability-model/blob/main/LICENSES/NOTICE.md)

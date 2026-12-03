@@ -20,7 +20,7 @@ tracked path to exactly one licence.
 | `paper/` | Paper source: LaTeX, bibliography, metadata, changelogs |
 | `releases/` | Published artifacts (1.0 and 1.1), their errata, digests and release records |
 | `publication/` | Release policy, versioning, external-publication workflows and records |
-| `README.md`, `LICENSES/NOTICE.md` | Repository documentation |
+| `README.md`, `CITATION.cff`, `LICENSES/NOTICE.md` | Repository documentation and citation metadata |
 
 ### Apache-2.0 — software
 
